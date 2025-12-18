@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+    <name>Color Blender</name>
+    <id>org.inkscape.path.color_blender</id>
+    <effect>
+        <object-type>all</object-type>
+        <effects-menu>
+            <submenu name="Extensions"/>
+            <submenu name="自定义工具"/>
+        </effects-menu>
+    </effect>
+    
+    <param name="blend_color" type="color" gui-text="选择混合颜色 (Select Color)">4278190335</param>
+    
+    <param name="mode" type="optiongroup" appearance="combo" gui-text="混合模式 (Blend Mode)">
+        <option value="multiply">Multiply (相乘 - 变暗)</option>
+        <option value="add">Add (相加 - 变亮)</option>
+    </param>
+
+    <param name="attribute" type="optiongroup" appearance="combo" gui-text="应用目标 (Apply to)">
+        <option value="fill">Fill (填充)</option>
+        <option value="stroke">Stroke (描边)</option>
+    </param>
+
+    
+    <script>
+        <command location="inx" interpreter="python">color_blender.py</command>
+    </script>
+</inkscape-extension>

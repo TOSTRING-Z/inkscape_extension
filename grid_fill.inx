@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>Bitmap Gird Fill</name>
+  <id>org.inkscape.path.bitmapgridfill</id>
+  <effect>
+    <object-type>all</object-type>
+    <effects-menu>
+      <submenu name="Extensions"/>
+      <submenu name="自定义工具"/>
+    </effects-menu>
+  </effect>
+  
+  <param name="input_tab" type="notebook">
+    <page name="source" _gui-text="源设置">
+      
+      <param name="reference_bitmap" type="string" 
+             _gui-text="参考位图ID:" value="image123">
+        <_description>用作颜色参考的位图元素ID</_description>
+      </param>
+      
+      <param name="target_group" type="string" 
+             _gui-text="目标网格组ID:" value="grid">
+        <_description>要填充颜色的网格组ID</_description>
+      </param>
+      
+    </page>
+    
+    <page name="processing" _gui-text="处理选项">
+      
+      <param name="sample_method" type="optiongroup" 
+             _gui-text="取样方式:" appearance="combo">
+        <option value="center">中心点</option>
+        <option value="average">区域平均</option>
+        <option value="median">中位数</option>
+      </param>
+      
+      <param name="blur_radius" type="int" min="0" max="20" 
+             _gui-text="模糊半径:" value="0">
+        <_description>对源图像应用轻微模糊(像素)</_description>
+      </param>
+      
+      <param name="remove_stroke" type="boolean" 
+             _gui-text="移除描边" value="true">
+        <_description>填充后移除所有描边</_description>
+      </param>
+      
+    </page>
+  </param>
+  
+  <script>
+    <command location="inx" interpreter="python">grid_fill.py</command>
+  </script>
+</inkscape-extension>
